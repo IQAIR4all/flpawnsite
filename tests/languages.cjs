@@ -50,6 +50,23 @@ for (const lang of ['en', 'es', 'ht']) {
   });
 }
 
+test('pawn-loan terms are 30–60 days in every language, including metadata and structured data', () => {
+  const oldTerm = /30(?:–|-|&ndash;|\\u2013| to | a | y )90/;
+  for (const lang of ['en', 'es', 'ht']) {
+    for (const file of ['index.html', 'pawn-loans.html', 'how-it-works.html', 'musical-instruments.html']) {
+      const html = fs.readFileSync(path.join(root, lang === 'en' ? '' : lang, file), 'utf8');
+      assert.doesNotMatch(html, oldTerm, `${lang}/${file}: obsolete loan term`);
+      const d = new JSDOM(html).window.document;
+      assert.match(d.body.textContent, /30(?:–| to | a | y )60/, `${lang}/${file}: current loan term`);
+      if (file === 'pawn-loans.html') {
+        for (const meta of d.querySelectorAll('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]')) {
+          assert.match(meta.content, /30(?:–| to | a | y )60/);
+        }
+      }
+    }
+  }
+});
+
 test('Terms notice exists in all languages and blogs have no generated translations', () => {
   for (const lang of ['es', 'ht']) {
     const translations = require(`../translations/${lang}.json`);
