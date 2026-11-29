@@ -148,6 +148,8 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
 }
 @media(max-width:520px){.footer__grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer="" src="/accessibility.js"></script>
 
 </head><body><nav class="language-switcher" aria-label="Idioma"><a lang="en" hreflang="en" href="/location-margate.html">English</a> <span aria-hidden="true">|</span> <a lang="es" hreflang="es" href="/es/location-margate.html" aria-current="true">Español</a> <span aria-hidden="true">|</span> <a lang="ht" hreflang="ht" href="/ht/location-margate.html">Kreyòl Ayisyen</a></nav>
 <nav class="nav" role="navigation">
@@ -162,13 +164,14 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <li><a href="/es/faq.html">Preguntas Frecuentes</a></li>
     </ul>
     <a href="tel:+17549995626" class="btn btn--gold nav__cta">📞 Llama a Margate</a>
-    <button class="nav__menu-btn" aria-label="Abrir menú" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <button class="nav__menu-btn" aria-label="Abrir menú" aria-controls="mm" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
   </div>
 </nav>
+<div id="mm" class="nav__mobile"><a href="/es/services.html">Servicios</a><a href="/es/how-it-works.html">Cómo Funciona</a><a href="/es/#locations">Ubicaciones</a><a href="/es/#about">Acerca de</a><a href="/es/faq.html">Preguntas Frecuentes</a><a href="/blog.html" hreflang="en">Blog (Inglés)</a><a href="tel:+19543537296" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a><a href="tel:+17549995626" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a></div>
 <div id="mobileMenu" class="nav__mobile">
   <a href="/es/services.html">Servicios</a>
   <a href="/es/how-it-works.html">Cómo Funciona</a>
@@ -355,43 +358,43 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
     <div class="faq-list">
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">
           ¿Dónde está Florida Pawn en Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Estamos ubicados en 1303 FL-7 (US-441), Margate, FL 33063 — en el corredor principal de US-441 que sirve al norte del condado de Broward. Contamos con estacionamiento a nivel de calle justo al frente. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Obtén direcciones en Google Maps.</a></div>
+        <div class="faq-answer" id="faq-answer-1" hidden="">Estamos ubicados en 1303 FL-7 (US-441), Margate, FL 33063 — en el corredor principal de US-441 que sirve al norte del condado de Broward. Contamos con estacionamiento a nivel de calle justo al frente. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Obtén direcciones en Google Maps.</a></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">
           ¿Cuáles son los horarios en la sucursal de Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Nuestra tienda en Margate está abierta de lunes a viernes de 10:00 AM a 6:00 PM, y los sábados de 10:00 AM a 5:00 PM. Cerramos los domingos. No se necesita cita — atendemos sin cita previa durante el horario comercial.</div>
+        <div class="faq-answer" id="faq-answer-2" hidden="">Nuestra tienda en Margate está abierta de lunes a viernes de 10:00 AM a 6:00 PM, y los sábados de 10:00 AM a 5:00 PM. Cerramos los domingos. No se necesita cita — atendemos sin cita previa durante el horario comercial.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">
           ¿Qué áreas cercanas a Margate atienden?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Atendemos a clientes de Margate y comunidades del norte de Broward, incluyendo Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill y Pompano Beach. Nuestra ubicación sobre US-441 nos hace de fácil acceso desde toda la región.</div>
+        <div class="faq-answer" id="faq-answer-3" hidden="">Atendemos a clientes de Margate y comunidades del norte de Broward, incluyendo Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill y Pompano Beach. Nuestra ubicación sobre US-441 nos hace de fácil acceso desde toda la región.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">
           ¿Necesito cita para visitar la tienda de Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">No se necesita cita. Visítenos durante el horario comercial y le atenderemos de inmediato. La mayoría de los préstamos de empeño, compras y tasaciones se completan en 15 minutos o menos. Para transferencias de armas de fuego, traiga una identificación válida emitida por el gobierno.</div>
+        <div class="faq-answer" id="faq-answer-4" hidden="">No se necesita cita. Visítenos durante el horario comercial y le atenderemos de inmediato. La mayoría de los préstamos de empeño, compras y tasaciones se completan en 15 minutos o menos. Para transferencias de armas de fuego, traiga una identificación válida emitida por el gobierno.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">
           ¿Qué puedo empeñar o vender en la sucursal de Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Aceptamos oro, plata, diamantes, joyería, relojes finos, electrónicos (laptops, tabletas, consolas de videojuegos), instrumentos musicales, herramientas eléctricas y armas de fuego. Como distribuidor autorizado FFL también realizamos transferencias legales de armas de fuego. Si tiene dudas, llámenos al <a href="tel:+17549995626">(754) 999-5626</a> antes de visitarnos.</div>
+        <div class="faq-answer" id="faq-answer-5" hidden="">Aceptamos oro, plata, diamantes, joyería, relojes finos, electrónicos (laptops, tabletas, consolas de videojuegos), instrumentos musicales, herramientas eléctricas y armas de fuego. Como distribuidor autorizado FFL también realizamos transferencias legales de armas de fuego. Si tiene dudas, llámenos al <a href="tel:+17549995626">(754) 999-5626</a> antes de visitarnos.</div>
       </div>
 
     </div>
@@ -408,7 +411,7 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <a href="tel:+17549995626" class="btn btn--gold">📞 Llame al (754) 999-5626</a>
       <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener" class="btn btn--outline">📍 Obtener Direcciones</a>
     </div>
-    <p style="margin-top:1.5rem;font-size:.85rem;color:#5A7090">También visita nuestra <a href="/es/location-hollywood.html" style="color:var(--gold-light)">Sucursal de Hollywood</a> en Hollywood Blvd</p>
+    <p style="margin-top:1.5rem;font-size:.85rem;color:#b7c7da">También visita nuestra <a href="/es/location-hollywood.html" style="color:var(--gold-light)">Sucursal de Hollywood</a> en Hollywood Blvd</p>
   </div>
 </section>
 

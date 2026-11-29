@@ -150,6 +150,8 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
 }
 @media(max-width:520px){.footer__grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer src="/accessibility.js"></script>
 
 <nav class="language-switcher" aria-label="Language"><a lang="en" hreflang="en" href="/location-margate.html" aria-current="true">English</a> <span aria-hidden="true">|</span> <a lang="es" hreflang="es" href="/es/location-margate.html">Español</a> <span aria-hidden="true">|</span> <a lang="ht" hreflang="ht" href="/ht/location-margate.html">Kreyòl Ayisyen</a></nav>
 <nav class="nav" role="navigation">
@@ -164,13 +166,14 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <li><a href="faq.html">FAQ</a></li>
     </ul>
     <a href="tel:+17549995626" class="btn btn--gold nav__cta">📞 Call Margate</a>
-    <button class="nav__menu-btn" aria-label="Open menu" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <button class="nav__menu-btn" aria-label="Open menu" aria-controls="mm" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
     </button>
   </div>
 </nav>
+<div id="mm" class="nav__mobile"><a href="services.html">Services</a><a href="how-it-works.html">How It Works</a><a href="index.html#locations">Locations</a><a href="index.html#about">About</a><a href="faq.html">FAQ</a><a href="blog.html">Blog</a><a href="tel:+19543537296" style="color:var(--gold-light)">&#128222; Hollywood: (954) 353-7296</a><a href="tel:+17549995626" style="color:var(--gold-light)">&#128222; Margate: (754) 999-5626</a></div>
 <div id="mobileMenu" class="nav__mobile">
   <a href="services.html">Services</a>
   <a href="how-it-works.html">How It Works</a>
@@ -363,43 +366,43 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
     <div class="faq-list">
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">
           Where is Florida Pawn in Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">We're located at 1303 FL-7 (US-441), Margate, FL 33063 — on the main US-441 corridor serving North Broward County. We have street-level parking right out front. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Get directions on Google Maps.</a></div>
+        <div class="faq-answer" id="faq-answer-1" hidden>We're located at 1303 FL-7 (US-441), Margate, FL 33063 — on the main US-441 corridor serving North Broward County. We have street-level parking right out front. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Get directions on Google Maps.</a></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">
           What are your hours at the Margate location?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Our Margate store is open Monday through Friday 10:00 AM to 6:00 PM, and Saturday 10:00 AM to 5:00 PM. We are closed on Sundays. No appointment needed — walk-ins welcome anytime during business hours.</div>
+        <div class="faq-answer" id="faq-answer-2" hidden>Our Margate store is open Monday through Friday 10:00 AM to 6:00 PM, and Saturday 10:00 AM to 5:00 PM. We are closed on Sundays. No appointment needed — walk-ins welcome anytime during business hours.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">
           What areas near Margate do you serve?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">We serve customers from Margate and surrounding North Broward communities including Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, and Pompano Beach. Our location on US-441 makes us easy to reach from across the region.</div>
+        <div class="faq-answer" id="faq-answer-3" hidden>We serve customers from Margate and surrounding North Broward communities including Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, and Pompano Beach. Our location on US-441 makes us easy to reach from across the region.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">
           Do I need an appointment to visit the Margate store?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">No appointment needed. Walk in during business hours and we'll assist you right away. Most pawn loans, purchases, and appraisals are completed in 15 minutes or less. For firearm transfers, bring a valid government-issued ID.</div>
+        <div class="faq-answer" id="faq-answer-4" hidden>No appointment needed. Walk in during business hours and we'll assist you right away. Most pawn loans, purchases, and appraisals are completed in 15 minutes or less. For firearm transfers, bring a valid government-issued ID.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">
           What can I pawn or sell at the Margate location?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">We accept gold, silver, diamonds, jewelry, fine watches, electronics (laptops, tablets, gaming consoles), musical instruments, power tools, and firearms. As a licensed FFL dealer we also handle legal firearm transfers. If you're unsure, call us at <a href="tel:+17549995626">(754) 999-5626</a> before stopping in.</div>
+        <div class="faq-answer" id="faq-answer-5" hidden>We accept gold, silver, diamonds, jewelry, fine watches, electronics (laptops, tablets, gaming consoles), musical instruments, power tools, and firearms. As a licensed FFL dealer we also handle legal firearm transfers. If you're unsure, call us at <a href="tel:+17549995626">(754) 999-5626</a> before stopping in.</div>
       </div>
 
     </div>
@@ -416,7 +419,7 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <a href="tel:+17549995626" class="btn btn--gold">📞 Call (754) 999-5626</a>
       <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener" class="btn btn--outline">📍 Get Directions</a>
     </div>
-    <p style="margin-top:1.5rem;font-size:.85rem;color:#5A7090">Also visit our <a href="location-hollywood.html" style="color:var(--gold-light)">Hollywood location</a> on Hollywood Blvd</p>
+    <p style="margin-top:1.5rem;font-size:.85rem;color:#b7c7da">Also visit our <a href="location-hollywood.html" style="color:var(--gold-light)">Hollywood location</a> on Hollywood Blvd</p>
   </div>
 </section>
 

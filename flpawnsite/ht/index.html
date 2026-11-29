@@ -796,7 +796,7 @@ a:hover { text-decoration: underline; }
       <li><a href="/ht/faq.html">Kesyon Moun Poze Souvan</a></li>
     </ul>
     <a href="tel:+19543537296" class="btn btn--gold nav__cta">Rele Kounye a</a>
-    <button class="nav__menu-btn" aria-label="Louvri meni" onclick="toggleMenu()">
+    <button class="nav__menu-btn" aria-label="Louvri meni" aria-controls="mobileMenu" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
@@ -805,14 +805,14 @@ a:hover { text-decoration: underline; }
 </nav>
 <main>
 <div id="mobileMenu" class="nav__mobile">
-  <a href="/ht/services.html" onclick="closeMenu()">Sèvis</a>
-  <a href="/ht/how-it-works.html" onclick="closeMenu()">Kijan Sa Fonkisyone</a>
-  <a href="#locations" onclick="closeMenu()">Kote yo ye</a>
-  <a href="#about" onclick="closeMenu()">Konsènan</a>
-  <a href="#faq" onclick="closeMenu()">Kesyon Moun Poze Souvan</a>
-  <a href="/ht/faq.html" onclick="closeMenu()">Kesyon Moun Poze Souvan</a><a href="/blog.html" onclick="closeMenu()" hreflang="en">Blog (Anglè)</a>
-  <a href="tel:+19543537296" onclick="closeMenu()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
-  <a href="tel:+17549995626" onclick="closeMenu()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
+  <a href="/ht/services.html" onclick="fpCloseMenus()">Sèvis</a>
+  <a href="/ht/how-it-works.html" onclick="fpCloseMenus()">Kijan Sa Fonkisyone</a>
+  <a href="#locations" onclick="fpCloseMenus()">Kote yo ye</a>
+  <a href="#about" onclick="fpCloseMenus()">Konsènan</a>
+  <a href="#faq" onclick="fpCloseMenus()">Kesyon Moun Poze Souvan</a>
+  <a href="/ht/faq.html" onclick="fpCloseMenus()">Kesyon Moun Poze Souvan</a><a href="/blog.html" onclick="fpCloseMenus()" hreflang="en">Blog (Anglè)</a>
+  <a href="tel:+19543537296" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
+  <a href="tel:+17549995626" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
 </div>
 
 <!-- ===================== HERO ===================== -->
@@ -957,6 +957,8 @@ a:hover { text-decoration: underline; }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer="" src="/accessibility.js"></script>
 
 <div class="reel-shell">
   <!-- topline -->
@@ -1373,7 +1375,7 @@ fpRender(0);fpUpdProg();
 <!-- ===================== FAQ ===================== -->
 <section class="section section--soft" id="faq">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;" class="localized-grid">
+    <div class="faq-layout localized-grid" style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;">
       <div>
         <span class="eyebrow">Kesyon Komen</span>
         <h2>Kesyon Moun Poze Souvan</h2>
@@ -1385,44 +1387,44 @@ fpRender(0);fpUpdProg();
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Kijan yon prè sou bijou mache?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Yon prè sou bijou se yon prè kout tèm ki garanti ak yon atik ki gen valè. Ou pote yon atik, nou evalye li epi nou ofri ou yon kantite lajan selon valè li sou mache a. Ou resevwa lajan kach imedyatman, epi nou estoke atik ou an sekirite. Remèt prè a plis enterè a pandan tèm lan (30–60 jou) epi ou reprann atik ou. Si ou chwazi pa remèt, pa gen penalite epi sa pa afekte kredi ou.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">Kijan yon prè sou bijou mache?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-1" hidden="">Yon prè sou bijou se yon prè kout tèm ki garanti ak yon atik ki gen valè. Ou pote yon atik, nou evalye li epi nou ofri ou yon kantite lajan selon valè li sou mache a. Ou resevwa lajan kach imedyatman, epi nou estoke atik ou an sekirite. Remèt prè a plis enterè a pandan tèm lan (30–60 jou) epi ou reprann atik ou. Si ou chwazi pa remèt, pa gen penalite epi sa pa afekte kredi ou.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Ki ID mwen bezwen pote?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Lwa Florid egzije yon ID ak foto gouvènman bay ki valab pou tout tranzaksyon pawn — tankou Lisans Kondwi Florid, ID Eta, oswa Paspò Ameriken. Yo mande tou yon anprent pous dapre lwa Florid. Sa pwoteje ou menm ak nou kont tranzaksyon ak byen vòlè.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">Ki ID mwen bezwen pote?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-2" hidden="">Lwa Florid egzije yon ID ak foto gouvènman bay ki valab pou tout tranzaksyon pawn — tankou Lisans Kondwi Florid, ID Eta, oswa Paspò Ameriken. Yo mande tou yon anprent pous dapre lwa Florid. Sa pwoteje ou menm ak nou kont tranzaksyon ak byen vòlè.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Kijan nou detèmine konbyen atik mwen vo?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Nou evalye atik yo selon valè aktyèl sou mache a, kondisyon, demann, ak potansyèl revann. Nou peye pi bon pri sou lò ak ajan. Bijou yo evalye pa anplwaye ki resevwa fòmasyon GIA. Elektwonik yo verifye ak mache revann aktyèl yo. Nou toujou transparan sou pwosesis nou.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">Kijan nou detèmine konbyen atik mwen vo?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-3" hidden="">Nou evalye atik yo selon valè aktyèl sou mache a, kondisyon, demann, ak potansyèl revann. Nou peye pi bon pri sou lò ak ajan. Bijou yo evalye pa anplwaye ki resevwa fòmasyon GIA. Elektwonik yo verifye ak mache revann aktyèl yo. Nou toujou transparan sou pwosesis nou.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Èske mwen ka vann san fè pawn?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Absoliman. Ou ka vann atik ou dirèkteman pou lajan kach imedyat, san prè epi san anyen pou remèt. Anpil kliyan prefere sa lè yo pa bezwen atik la ankò. Nou achte bijou, lò, ajan, elektwonik, enstriman mizik, zouti, zam, ak plis ankò.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">Èske mwen ka vann san fè pawn?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-4" hidden="">Absoliman. Ou ka vann atik ou dirèkteman pou lajan kach imedyat, san prè epi san anyen pou remèt. Anpil kliyan prefere sa lè yo pa bezwen atik la ankò. Nou achte bijou, lò, ajan, elektwonik, enstriman mizik, zouti, zam, ak plis ankò.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Èske nou ofri prè biznis ak garanti?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Wi. Florida Pawn ofri prè biznis ki baze sou garanti pou antreprenè ak ti biznis. Sèvi ak byen ki gen valè pou jwenn kapital rapid — san tout papye ak kondisyon kredi bank tradisyonèl yo. Kontakte nou pou pale sou sitiyasyon ou.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">Èske nou ofri prè biznis ak garanti?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-5" hidden="">Wi. Florida Pawn ofri prè biznis ki baze sou garanti pou antreprenè ak ti biznis. Sèvi ak byen ki gen valè pou jwenn kapital rapid — san tout papye ak kondisyon kredi bank tradisyonèl yo. Kontakte nou pou pale sou sitiyasyon ou.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Ki katye nou sèvi?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Adrès nou nan Hollywood (1944 Hollywood Blvd) sèvi Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines, ak Miramar. Adrès nou nan Margate (1303 FL-7) sèvi Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, ak Pompano Beach.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-6" onclick="fpToggleFaq(this)">Ki katye nou sèvi?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-6" hidden="">Adrès nou nan Hollywood (1944 Hollywood Blvd) sèvi Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines, ak Miramar. Adrès nou nan Margate (1303 FL-7) sèvi Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, ak Pompano Beach.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Kisa k ap pase si mwen pa ka remèt prè sou garanti mwen an?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Si ou rate yon peman, Florida Pawn ba ou yon delè 30 jou kote yon enterè siplemantè 5–25% ap ajoute sou balans ki rete a. Si prè a pa remèt oswa pwolonje apre peryòd sa a, ou ka pèdi atik garanti a. Sa pa afekte nòt kredi ou — prè sou garanti pa gen rekou sou kredi.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-7" onclick="fpToggleFaq(this)">Kisa k ap pase si mwen pa ka remèt prè sou garanti mwen an?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-7" hidden="">Si ou rate yon peman, Florida Pawn ba ou yon delè 30 jou kote yon enterè siplemantè 5–25% ap ajoute sou balans ki rete a. Si prè a pa remèt oswa pwolonje apre peryòd sa a, ou ka pèdi atik garanti a. Sa pa afekte nòt kredi ou — prè sou garanti pa gen rekou sou kredi.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Èske nou ofri plan peman (layaway)?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Wi. Rete nenpòt atik ak yon depo 20%. Machandiz jeneral ka rezève pou jiska 30 jou; bijou ak mont ka mete sou plan peman pou jiska 10 mwa. Gen yon delè 2 semèn si ou rate yon peman sou plan peman an.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-8" onclick="fpToggleFaq(this)">Èske nou ofri plan peman (layaway)?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-8" hidden="">Wi. Rete nenpòt atik ak yon depo 20%. Machandiz jeneral ka rezève pou jiska 30 jou; bijou ak mont ka mete sou plan peman pou jiska 10 mwa. Gen yon delè 2 semèn si ou rate yon peman sou plan peman an.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Ki politik retou nou an?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Demann ranbousman dwe fèt nan 15 jou apre achte. Atik yo dwe nan kondisyon orijinal ak tout anbalaj orijinal yo. Echanj nan magazen aksepte nan 15 jou ak resi orijinal la. Pa gen ranbousman lajan kach nan magazen (eksepte pou atik ki defektye). Gade tout <a href="/ht/faq.html#returns">Politik Retou &amp; Echanj nou an</a>.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-9" onclick="fpToggleFaq(this)">Ki politik retou nou an?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-9" hidden="">Demann ranbousman dwe fèt nan 15 jou apre achte. Atik yo dwe nan kondisyon orijinal ak tout anbalaj orijinal yo. Echanj nan magazen aksepte nan 15 jou ak resi orijinal la. Pa gen ranbousman lajan kach nan magazen (eksepte pou atik ki defektye). Gade tout <a href="/ht/faq.html#returns">Politik Retou &amp; Echanj nou an</a>.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Èske nou louvri jou fèt yo?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Tout lokal Florida Pawn yo fèmen jou New Year’s Day, Memorial Day, Dimanch Pak, Independence Day, Labor Day, Thanksgiving Day, ak Christmas Day.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-10" onclick="fpToggleFaq(this)">Èske nou louvri jou fèt yo?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-10" hidden="">Tout lokal Florida Pawn yo fèmen jou New Year’s Day, Memorial Day, Dimanch Pak, Independence Day, Labor Day, Thanksgiving Day, ak Christmas Day.</div>
         </div>
       </div>
     </div>
@@ -1506,7 +1508,7 @@ fpRender(0);fpUpdProg();
 
 <script>
 const toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('open');
-const closeMenu = () => document.getElementById('mobileMenu').classList.remove('open');
+const closeMenu = () => window.fpCloseMenus();
 const toggleFaq = (btn) => {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');

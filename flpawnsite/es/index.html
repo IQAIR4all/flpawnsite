@@ -796,7 +796,7 @@ a:hover { text-decoration: underline; }
       <li><a href="/es/faq.html">Preguntas Frecuentes</a></li>
     </ul>
     <a href="tel:+19543537296" class="btn btn--gold nav__cta">Llamar Ahora</a>
-    <button class="nav__menu-btn" aria-label="Abrir menú" onclick="toggleMenu()">
+    <button class="nav__menu-btn" aria-label="Abrir menú" aria-controls="mobileMenu" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
@@ -805,14 +805,14 @@ a:hover { text-decoration: underline; }
 </nav>
 <main>
 <div id="mobileMenu" class="nav__mobile">
-  <a href="/es/services.html" onclick="closeMenu()">Servicios</a>
-  <a href="/es/how-it-works.html" onclick="closeMenu()">Cómo Funciona</a>
-  <a href="#locations" onclick="closeMenu()">Ubicaciones</a>
-  <a href="#about" onclick="closeMenu()">Acerca de</a>
-  <a href="#faq" onclick="closeMenu()">Preguntas Frecuentes</a>
-  <a href="/es/faq.html" onclick="closeMenu()">Preguntas Frecuentes</a><a href="/blog.html" onclick="closeMenu()" hreflang="en">Blog (Inglés)</a>
-  <a href="tel:+19543537296" onclick="closeMenu()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
-  <a href="tel:+17549995626" onclick="closeMenu()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
+  <a href="/es/services.html" onclick="fpCloseMenus()">Servicios</a>
+  <a href="/es/how-it-works.html" onclick="fpCloseMenus()">Cómo Funciona</a>
+  <a href="#locations" onclick="fpCloseMenus()">Ubicaciones</a>
+  <a href="#about" onclick="fpCloseMenus()">Acerca de</a>
+  <a href="#faq" onclick="fpCloseMenus()">Preguntas Frecuentes</a>
+  <a href="/es/faq.html" onclick="fpCloseMenus()">Preguntas Frecuentes</a><a href="/blog.html" onclick="fpCloseMenus()" hreflang="en">Blog (Inglés)</a>
+  <a href="tel:+19543537296" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
+  <a href="tel:+17549995626" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
 </div>
 
 <!-- ===================== HERO ===================== -->
@@ -957,6 +957,8 @@ a:hover { text-decoration: underline; }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer="" src="/accessibility.js"></script>
 
 <div class="reel-shell">
   <!-- topline -->
@@ -1373,7 +1375,7 @@ fpRender(0);fpUpdProg();
 <!-- ===================== FAQ ===================== -->
 <section class="section section--soft" id="faq">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;" class="localized-grid">
+    <div class="faq-layout localized-grid" style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;">
       <div>
         <span class="eyebrow">Preguntas Comunes</span>
         <h2>Preguntas Frecuentes</h2>
@@ -1385,44 +1387,44 @@ fpRender(0);fpUpdProg();
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Cómo funciona un préstamo de empeño?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Un préstamo de empeño es un préstamo a corto plazo respaldado por un artículo de valor. Traes un artículo, lo tasamos y te ofrecemos un monto de préstamo basado en su valor de mercado. Recibes dinero en efectivo de inmediato y almacenamos tu artículo de forma segura. Si pagas el préstamo más los intereses dentro del plazo (30–60 días), tu artículo es devuelto. Si decides no pagar, no hay penalización ni impacto en tu crédito.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">¿Cómo funciona un préstamo de empeño?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-1" hidden="">Un préstamo de empeño es un préstamo a corto plazo respaldado por un artículo de valor. Traes un artículo, lo tasamos y te ofrecemos un monto de préstamo basado en su valor de mercado. Recibes dinero en efectivo de inmediato y almacenamos tu artículo de forma segura. Si pagas el préstamo más los intereses dentro del plazo (30–60 días), tu artículo es devuelto. Si decides no pagar, no hay penalización ni impacto en tu crédito.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Qué identificación debo llevar?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">La ley de Florida exige una identificación oficial con foto vigente para todas las transacciones de empeño — Licencia de conducir de Florida, identificación estatal o pasaporte estadounidense. También se requiere una huella digital según el estatuto de Florida. Esto protege tanto a ti como a nosotros de transacciones con artículos robados.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">¿Qué identificación debo llevar?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-2" hidden="">La ley de Florida exige una identificación oficial con foto vigente para todas las transacciones de empeño — Licencia de conducir de Florida, identificación estatal o pasaporte estadounidense. También se requiere una huella digital según el estatuto de Florida. Esto protege tanto a ti como a nosotros de transacciones con artículos robados.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Cómo determinan cuánto vale mi artículo?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Evaluamos los artículos según el valor de mercado actual, condición, demanda y potencial de reventa. Pagamos el mejor precio por oro y plata. La joyería es tasada por personal capacitado por GIA. La electrónica se compara con los mercados de reventa actuales. Siempre somos transparentes con nuestro proceso.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">¿Cómo determinan cuánto vale mi artículo?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-3" hidden="">Evaluamos los artículos según el valor de mercado actual, condición, demanda y potencial de reventa. Pagamos el mejor precio por oro y plata. La joyería es tasada por personal capacitado por GIA. La electrónica se compara con los mercados de reventa actuales. Siempre somos transparentes con nuestro proceso.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Puedo vender sin empeñar?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Por supuesto. Puedes vender artículos directamente por dinero inmediato, sin préstamo y sin nada que pagar después. Muchos clientes prefieren esto cuando no necesitan recuperar el artículo. Compramos joyería, oro, plata, electrónica, instrumentos, herramientas, armas de fuego y más.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">¿Puedo vender sin empeñar?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-4" hidden="">Por supuesto. Puedes vender artículos directamente por dinero inmediato, sin préstamo y sin nada que pagar después. Muchos clientes prefieren esto cuando no necesitan recuperar el artículo. Compramos joyería, oro, plata, electrónica, instrumentos, herramientas, armas de fuego y más.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Ofrecen préstamos comerciales con garantía?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Sí. Florida Pawn ofrece préstamos comerciales respaldados por garantía para emprendedores y pequeñas empresas. Utilice activos valiosos para obtener capital de trabajo rápidamente, sin el papeleo ni los requisitos de crédito de los préstamos tradicionales. Contáctenos para hablar sobre su situación.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">¿Ofrecen préstamos comerciales con garantía?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-5" hidden="">Sí. Florida Pawn ofrece préstamos comerciales respaldados por garantía para emprendedores y pequeñas empresas. Utilice activos valiosos para obtener capital de trabajo rápidamente, sin el papeleo ni los requisitos de crédito de los préstamos tradicionales. Contáctenos para hablar sobre su situación.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Qué vecindarios atienden?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Nuestra sucursal en Hollywood (1944 Hollywood Blvd) atiende Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines y Miramar. Nuestra sucursal en Margate (1303 FL-7) atiende Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill y Pompano Beach.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-6" onclick="fpToggleFaq(this)">¿Qué vecindarios atienden?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-6" hidden="">Nuestra sucursal en Hollywood (1944 Hollywood Blvd) atiende Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines y Miramar. Nuestra sucursal en Margate (1303 FL-7) atiende Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill y Pompano Beach.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Qué sucede si no puedo pagar mi préstamo de empeño?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Si se pierde un pago, Florida Pawn otorga un período de gracia de 30 días durante el cual se acumula un cargo adicional de interés del 5–25% sobre el saldo restante. Si el préstamo no se paga ni se extiende después de este período, el artículo en garantía puede ser perdido. No hay impacto en su puntaje de crédito: los préstamos de empeño son préstamos sin recurso.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-7" onclick="fpToggleFaq(this)">¿Qué sucede si no puedo pagar mi préstamo de empeño?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-7" hidden="">Si se pierde un pago, Florida Pawn otorga un período de gracia de 30 días durante el cual se acumula un cargo adicional de interés del 5–25% sobre el saldo restante. Si el préstamo no se paga ni se extiende después de este período, el artículo en garantía puede ser perdido. No hay impacto en su puntaje de crédito: los préstamos de empeño son préstamos sin recurso.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Ofrecen apartado?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Sí. Puede asegurar cualquier artículo con un depósito del 20%. La mercancía general se puede apartar hasta por 30 días; joyería y relojes pueden apartarse hasta por 10 meses. Se aplica un período de gracia de dos semanas para pagos atrasados del apartado.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-8" onclick="fpToggleFaq(this)">¿Ofrecen apartado?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-8" hidden="">Sí. Puede asegurar cualquier artículo con un depósito del 20%. La mercancía general se puede apartar hasta por 30 días; joyería y relojes pueden apartarse hasta por 10 meses. Se aplica un período de gracia de dos semanas para pagos atrasados del apartado.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Cuál es su política de devoluciones?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Las solicitudes de reembolso deben hacerse dentro de los 15 días posteriores a la compra. Los artículos deben estar en su condición original y con todo el empaque original. Se aceptan cambios en tienda dentro de los 15 días con el recibo original. No se realizan reembolsos en efectivo en tienda (excepto artículos defectuosos). Consulte nuestra <a href="/es/faq.html#returns">Política de Devoluciones y Cambios</a>.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-9" onclick="fpToggleFaq(this)">¿Cuál es su política de devoluciones?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-9" hidden="">Las solicitudes de reembolso deben hacerse dentro de los 15 días posteriores a la compra. Los artículos deben estar en su condición original y con todo el empaque original. Se aceptan cambios en tienda dentro de los 15 días con el recibo original. No se realizan reembolsos en efectivo en tienda (excepto artículos defectuosos). Consulte nuestra <a href="/es/faq.html#returns">Política de Devoluciones y Cambios</a>.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">¿Abren en días festivos?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Todas las sucursales de Florida Pawn están cerradas en Año Nuevo, Día de los Caídos, Domingo de Pascua, Día de la Independencia, Día del Trabajo, Día de Acción de Gracias y Navidad.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-10" onclick="fpToggleFaq(this)">¿Abren en días festivos?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-10" hidden="">Todas las sucursales de Florida Pawn están cerradas en Año Nuevo, Día de los Caídos, Domingo de Pascua, Día de la Independencia, Día del Trabajo, Día de Acción de Gracias y Navidad.</div>
         </div>
       </div>
     </div>
@@ -1506,7 +1508,7 @@ fpRender(0);fpUpdProg();
 
 <script>
 const toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('open');
-const closeMenu = () => document.getElementById('mobileMenu').classList.remove('open');
+const closeMenu = () => window.fpCloseMenus();
 const toggleFaq = (btn) => {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
