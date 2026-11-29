@@ -132,3 +132,31 @@ test('MCA article preserves the uploaded sections with current location details 
   const blog = fs.readFileSync(path.join(root, 'blog.html'), 'utf8');
   assert.ok(blog.indexOf('href="blog-mca-vs-pawn.html"') < blog.indexOf('href="blog-broken-jewelry.html"'));
 });
+
+test('new Black Friday pawn article is discoverable without replacing the existing shopping post', () => {
+  const name = 'blog-black-friday-pawn.html';
+  const article = fs.readFileSync(path.join(root, name), 'utf8');
+  const blog = fs.readFileSync(path.join(root, 'blog.html'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  assert.equal(blog.split(`href="${name}"`).length - 1, 1);
+  assert.equal(sitemap.split(`<loc>https://flpawn.com/${name}</loc>`).length - 1, 1);
+  assert.ok(article.includes(`rel="canonical" href="https://flpawn.com/${name}"`));
+  assert.ok(blog.indexOf(`href="${name}"`) < blog.indexOf('href="blog-mca-vs-pawn.html"'));
+  assert.ok(blog.includes('href="blog-black-friday.html"'));
+  assert.equal((article.match(/<h1>/g) || []).length, 1);
+  for (const section of ['bf-hero', 'myth-grid', 'compare-table', 'item-chips', 'use-grid', 'savings-banner', 'faq', 'loc-grid']) {
+    assert.ok(article.includes(`class="${section}"`), section);
+  }
+  for (const [, href] of article.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (/^(https?:|tel:|mailto:|#|\/)/.test(href)) continue;
+    assert.ok(fs.existsSync(path.join(root, href.split('#')[0])), href);
+  }
+  for (const asset of ['cookie-consent.js', '/_vercel/insights/script.js']) {
+    assert.equal(article.split(`src="${asset}"`).length - 1, 1);
+  }
+  for (const detail of ['tel:+19543537296', 'tel:+17549995626', 'Mon–Fri 10AM–6PM · Sat 10AM–5PM · Sun closed']) {
+    assert.ok(article.includes(detail), detail);
+  }
+  assert.ok(!article.includes('nav__toggle'));
+  assert.ok(!article.includes('<noscript><iframe'));
+});
