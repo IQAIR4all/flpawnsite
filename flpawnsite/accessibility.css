@@ -53,5 +53,5 @@ section p > a:not(.btn) { text-decoration: underline; text-underline-offset: .2e
 
 .faq-layout > * { min-width: 0; }
 @media (max-width: 900px) {
-  .faq-layout, .two-col { grid-template-columns: minmax(0, 1fr) !important; }
+  .faq-layout, .two-col, .process-layout { grid-template-columns: minmax(0, 1fr) !important; }
 }
