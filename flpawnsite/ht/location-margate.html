@@ -148,6 +148,8 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
 }
 @media(max-width:520px){.footer__grid{grid-template-columns:1fr}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer="" src="/accessibility.js"></script>
 
 </head><body><nav class="language-switcher" aria-label="Lang"><a lang="en" hreflang="en" href="/location-margate.html">English</a> <span aria-hidden="true">|</span> <a lang="es" hreflang="es" href="/es/location-margate.html">Español</a> <span aria-hidden="true">|</span> <a lang="ht" hreflang="ht" href="/ht/location-margate.html" aria-current="true">Kreyòl Ayisyen</a></nav>
 <nav class="nav" role="navigation">
@@ -162,13 +164,14 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <li><a href="/ht/faq.html">Kesyon Moun Poze Souvan</a></li>
     </ul>
     <a href="tel:+17549995626" class="btn btn--gold nav__cta">📞 Rele Margate</a>
-    <button class="nav__menu-btn" aria-label="Louvri meni" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+    <button class="nav__menu-btn" aria-label="Louvri meni" aria-controls="mm" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
   </div>
 </nav>
+<div id="mm" class="nav__mobile"><a href="/ht/services.html">Sèvis</a><a href="/ht/how-it-works.html">Kijan Sa Fonkisyone</a><a href="/ht/#locations">Kote yo ye</a><a href="/ht/#about">Konsènan</a><a href="/ht/faq.html">Kesyon Moun Poze Souvan</a><a href="/blog.html" hreflang="en">Blog (Anglè)</a><a href="tel:+19543537296" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a><a href="tel:+17549995626" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a></div>
 <div id="mobileMenu" class="nav__mobile">
   <a href="/ht/services.html">Sèvis</a>
   <a href="/ht/how-it-works.html">Kijan Sa Fonkisyone</a>
@@ -355,43 +358,43 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
     <div class="faq-list">
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">
           Ki kote Florida Pawn nan Margate?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Nou lokalize nan 1303 FL-7 (US-441), Margate, FL 33063 — sou koridò prensipal US-441 ki sèvi North Broward County. Nou gen pakin devan magazen an, fasil pou jwenn. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Jwenn direksyon sou Google Maps.</a></div>
+        <div class="faq-answer" id="faq-answer-1" hidden="">Nou lokalize nan 1303 FL-7 (US-441), Margate, FL 33063 — sou koridò prensipal US-441 ki sèvi North Broward County. Nou gen pakin devan magazen an, fasil pou jwenn. <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener">Jwenn direksyon sou Google Maps.</a></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">
           Ki orè magazen Margate la?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Magazen Margate nou an louvri Lendi rive Vandredi soti 10:00 AM pou rive 6:00 PM, epi Samdi soti 10:00 AM pou rive 5:00 PM. Nou fèmen Dimanch. Ou pa bezwen randevou — ou ka vini nenpòt lè pandan lè biznis yo.</div>
+        <div class="faq-answer" id="faq-answer-2" hidden="">Magazen Margate nou an louvri Lendi rive Vandredi soti 10:00 AM pou rive 6:00 PM, epi Samdi soti 10:00 AM pou rive 5:00 PM. Nou fèmen Dimanch. Ou pa bezwen randevou — ou ka vini nenpòt lè pandan lè biznis yo.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">
           Ki zòn toupre Margate nou sèvi?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Nou sèvi kliyan ki soti Margate ak kominote North Broward ki toupre yo tankou Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, ak Pompano Beach. Lokalizasyon nou sou US-441 fè li fasil pou vini nenpòt kote nan zòn nan.</div>
+        <div class="faq-answer" id="faq-answer-3" hidden="">Nou sèvi kliyan ki soti Margate ak kominote North Broward ki toupre yo tankou Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, ak Pompano Beach. Lokalizasyon nou sou US-441 fè li fasil pou vini nenpòt kote nan zòn nan.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">
           Èske mwen bezwen randevou pou vizite magazen Margate la?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Ou pa bezwen randevou. Vini pandan lè biznis yo epi n ap ede w imedyatman. Pifò prè sou garanti, acha, ak evalyasyon fèt an mwens pase 15 minit. Pou transfè zam, pote yon ID gouvènman ki valab.</div>
+        <div class="faq-answer" id="faq-answer-4" hidden="">Ou pa bezwen randevou. Vini pandan lè biznis yo epi n ap ede w imedyatman. Pifò prè sou garanti, acha, ak evalyasyon fèt an mwens pase 15 minit. Pou transfè zam, pote yon ID gouvènman ki valab.</div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-btn" onclick="toggleFaq(this)">
+        <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">
           Kisa mwen ka mete an garanti oswa vann nan lokal Margate la?
           <span class="faq-icon">+</span>
         </button>
-        <div class="faq-answer">Nou aksepte lò, ajan, dyaman, bijou, mont de valè, elektwonik (laptop, tablèt, konsole jwèt), enstriman mizik, zouti elektrik, ak zam. Kòm yon machann FFL ki gen lisans, nou okipe transfè zam legal tou. Si ou pa sèten, rele nou nan <a href="tel:+17549995626">(754) 999-5626</a> anvan ou pase.</div>
+        <div class="faq-answer" id="faq-answer-5" hidden="">Nou aksepte lò, ajan, dyaman, bijou, mont de valè, elektwonik (laptop, tablèt, konsole jwèt), enstriman mizik, zouti elektrik, ak zam. Kòm yon machann FFL ki gen lisans, nou okipe transfè zam legal tou. Si ou pa sèten, rele nou nan <a href="tel:+17549995626">(754) 999-5626</a> anvan ou pase.</div>
       </div>
 
     </div>
@@ -408,7 +411,7 @@ p{max-width:65ch}a{color:var(--gold-dark);text-decoration:none}a:hover{text-deco
       <a href="tel:+17549995626" class="btn btn--gold">📞 Rele (754) 999-5626</a>
       <a href="https://maps.google.com/?cid=13586308575134098794" target="_blank" rel="noopener" class="btn btn--outline">📍 Jwenn Direksyon</a>
     </div>
-    <p style="margin-top:1.5rem;font-size:.85rem;color:#5A7090">Vizite tou <a href="/ht/location-hollywood.html" style="color:var(--gold-light)">Lokal Hollywood</a> sou Hollywood Blvd</p>
+    <p style="margin-top:1.5rem;font-size:.85rem;color:#b7c7da">Vizite tou <a href="/ht/location-hollywood.html" style="color:var(--gold-light)">Lokal Hollywood</a> sou Hollywood Blvd</p>
   </div>
 </section>
 

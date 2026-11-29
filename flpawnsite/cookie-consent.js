@@ -55,7 +55,9 @@
   settings.type = 'button';
   settings.className = 'cookie-settings';
   settings.textContent = t('Cookie settings');
+  var reopened = false;
   settings.addEventListener('click', function () {
+    reopened = true;
     banner.hidden = false;
     banner.querySelector('button').focus();
   });
@@ -71,7 +73,16 @@
       if (choice === 'accepted') enableOptionalScripts();
       // A reload stops any optional scripts already running after withdrawal.
       if (previous === 'accepted' && choice === 'rejected') window.location.reload();
-      else settings.focus();
+      else if (reopened) settings.focus({ preventScroll: true });
+      else {
+        var heading = document.querySelector('main h1') || document.querySelector('h1') || document.querySelector('main');
+        if (heading) {
+          var hadTabindex = heading.hasAttribute('tabindex');
+          if (!hadTabindex) heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+          if (!hadTabindex) heading.addEventListener('blur', function () { heading.removeAttribute('tabindex'); }, { once: true });
+        }
+      }
     });
   });
   if (choice === 'accepted') enableOptionalScripts();

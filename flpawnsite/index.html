@@ -798,7 +798,7 @@ a:hover { text-decoration: underline; }
       <li><a href="faq.html">FAQ</a></li>
     </ul>
     <a href="tel:+19543537296" class="btn btn--gold nav__cta">Call Now</a>
-    <button class="nav__menu-btn" aria-label="Open menu" onclick="toggleMenu()">
+    <button class="nav__menu-btn" aria-label="Open menu" aria-controls="mobileMenu" aria-expanded="false" onclick="fpToggleMenu(this)">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
       </svg>
@@ -807,14 +807,14 @@ a:hover { text-decoration: underline; }
 </nav>
 <main>
 <div id="mobileMenu" class="nav__mobile">
-  <a href="services.html" onclick="closeMenu()">Services</a>
-  <a href="how-it-works.html" onclick="closeMenu()">How It Works</a>
-  <a href="#locations" onclick="closeMenu()">Locations</a>
-  <a href="#about" onclick="closeMenu()">About</a>
-  <a href="#faq" onclick="closeMenu()">FAQ</a>
-  <a href="faq.html" onclick="closeMenu()">FAQ</a><a href="blog.html" onclick="closeMenu()">Blog</a>
-  <a href="tel:+19543537296" onclick="closeMenu()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
-  <a href="tel:+17549995626" onclick="closeMenu()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
+  <a href="services.html" onclick="fpCloseMenus()">Services</a>
+  <a href="how-it-works.html" onclick="fpCloseMenus()">How It Works</a>
+  <a href="#locations" onclick="fpCloseMenus()">Locations</a>
+  <a href="#about" onclick="fpCloseMenus()">About</a>
+  <a href="#faq" onclick="fpCloseMenus()">FAQ</a>
+  <a href="faq.html" onclick="fpCloseMenus()">FAQ</a><a href="blog.html" onclick="fpCloseMenus()">Blog</a>
+  <a href="tel:+19543537296" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Hollywood: (954) 353-7296</a>
+  <a href="tel:+17549995626" onclick="fpCloseMenus()" style="color:var(--gold-light)">📞 Margate: (754) 999-5626</a>
 </div>
 
 <!-- ===================== HERO ===================== -->
@@ -959,6 +959,8 @@ a:hover { text-decoration: underline; }
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
+<link rel="stylesheet" href="/accessibility.css">
+<script defer src="/accessibility.js"></script>
 
 <div class="reel-shell">
   <!-- topline -->
@@ -1377,7 +1379,7 @@ fpRender(0);fpUpdProg();
 <!-- ===================== FAQ ===================== -->
 <section class="section section--soft" id="faq">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;">
+    <div class="faq-layout" style="display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start;">
       <div>
         <span class="eyebrow">Common Questions</span>
         <h2>Frequently Asked Questions</h2>
@@ -1389,44 +1391,44 @@ fpRender(0);fpUpdProg();
       </div>
       <div class="faq-list">
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">How does a pawn loan work?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">A pawn loan is a short-term loan secured by an item of value. You bring in an item, we appraise it and offer you a loan amount based on its market value. You get cash immediately, and we store your item securely. Repay the loan plus interest within the term (30–60 days) and your item is returned. If you choose not to repay, there's no penalty and no impact to your credit.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-1" onclick="fpToggleFaq(this)">How does a pawn loan work?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-1" hidden>A pawn loan is a short-term loan secured by an item of value. You bring in an item, we appraise it and offer you a loan amount based on its market value. You get cash immediately, and we store your item securely. Repay the loan plus interest within the term (30–60 days) and your item is returned. If you choose not to repay, there's no penalty and no impact to your credit.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">What ID do I need to bring?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Florida law requires a valid government-issued photo ID for all pawn transactions — a Florida Driver's License, State ID, or U.S. Passport. A thumbprint is also required under Florida statute. This protects both you and us from stolen property transactions.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-2" onclick="fpToggleFaq(this)">What ID do I need to bring?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-2" hidden>Florida law requires a valid government-issued photo ID for all pawn transactions — a Florida Driver's License, State ID, or U.S. Passport. A thumbprint is also required under Florida statute. This protects both you and us from stolen property transactions.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">How do you determine how much my item is worth?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">We evaluate items based on current market value, condition, demand, and resale potential. We pay top dollar on gold and silver. Jewelry is appraised by GIA-trained staff. Electronics are checked against current resale markets. We're always transparent about our process.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-3" onclick="fpToggleFaq(this)">How do you determine how much my item is worth?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-3" hidden>We evaluate items based on current market value, condition, demand, and resale potential. We pay top dollar on gold and silver. Jewelry is appraised by GIA-trained staff. Electronics are checked against current resale markets. We're always transparent about our process.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Can I sell without pawning?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Absolutely. You can sell items outright for immediate cash with no loan involved and nothing to repay. Many customers prefer this when they don't need the item back. We buy jewelry, gold, silver, electronics, instruments, tools, firearms, and more.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-4" onclick="fpToggleFaq(this)">Can I sell without pawning?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-4" hidden>Absolutely. You can sell items outright for immediate cash with no loan involved and nothing to repay. Many customers prefer this when they don't need the item back. We buy jewelry, gold, silver, electronics, instruments, tools, firearms, and more.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Do you offer collateral business loans?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Yes. Florida Pawn offers collateral-based business loans for entrepreneurs and small businesses. Use valuable assets to secure working capital quickly — without the paperwork or credit requirements of traditional lending. Contact us to discuss your situation.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-5" onclick="fpToggleFaq(this)">Do you offer collateral business loans?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-5" hidden>Yes. Florida Pawn offers collateral-based business loans for entrepreneurs and small businesses. Use valuable assets to secure working capital quickly — without the paperwork or credit requirements of traditional lending. Contact us to discuss your situation.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">What neighborhoods do you serve?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Our Hollywood location (1944 Hollywood Blvd) serves Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines, and Miramar. Our Margate location (1303 FL-7) serves Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, and Pompano Beach.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-6" onclick="fpToggleFaq(this)">What neighborhoods do you serve?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-6" hidden>Our Hollywood location (1944 Hollywood Blvd) serves Young Circle, Hollywood Beach, ArtsPark, Hallandale Beach, Dania Beach, Pembroke Pines, and Miramar. Our Margate location (1303 FL-7) serves Coconut Creek, Tamarac, North Lauderdale, Coral Springs, Lauderhill, and Pompano Beach.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">What happens if I can&rsquo;t repay my pawn loan?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">If you miss a payment, Florida Pawn provides a 30-day grace period during which an additional 5&ndash;25% interest charge accrues to the remaining balance. If the loan is still not repaid or extended after this period, the collateral item may be forfeited. There is no impact to your credit score — pawn loans are non-recourse loans.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-7" onclick="fpToggleFaq(this)">What happens if I can&rsquo;t repay my pawn loan?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-7" hidden>If you miss a payment, Florida Pawn provides a 30-day grace period during which an additional 5&ndash;25% interest charge accrues to the remaining balance. If the loan is still not repaid or extended after this period, the collateral item may be forfeited. There is no impact to your credit score — pawn loans are non-recourse loans.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Do you offer layaway?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Yes. Secure any item with a 20% deposit. General merchandise can be held for up to 30 days; jewelry and watches can be placed on layaway for up to 10 months. A two-week grace period applies to missed layaway payments.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-8" onclick="fpToggleFaq(this)">Do you offer layaway?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-8" hidden>Yes. Secure any item with a 20% deposit. General merchandise can be held for up to 30 days; jewelry and watches can be placed on layaway for up to 10 months. A two-week grace period applies to missed layaway payments.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">What is your return policy?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">Refund requests must be made within 15 days of purchase. Items must be in original condition with all original packaging. In-store exchanges are accepted within 15 days with original receipt. No cash refunds in store (defective items excepted). See our full <a href="faq.html#returns">Returns &amp; Exchanges policy</a>.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-9" onclick="fpToggleFaq(this)">What is your return policy?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-9" hidden>Refund requests must be made within 15 days of purchase. Items must be in original condition with all original packaging. In-store exchanges are accepted within 15 days with original receipt. No cash refunds in store (defective items excepted). See our full <a href="faq.html#returns">Returns &amp; Exchanges policy</a>.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-btn" onclick="toggleFaq(this)">Are you open on holidays?<span class="faq-icon">+</span></button>
-          <div class="faq-answer">All Florida Pawn locations are closed on New Year&rsquo;s Day, Memorial Day, Easter Sunday, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.</div>
+          <button class="faq-btn" aria-expanded="false" aria-controls="faq-answer-10" onclick="fpToggleFaq(this)">Are you open on holidays?<span class="faq-icon">+</span></button>
+          <div class="faq-answer" id="faq-answer-10" hidden>All Florida Pawn locations are closed on New Year&rsquo;s Day, Memorial Day, Easter Sunday, Independence Day, Labor Day, Thanksgiving Day, and Christmas Day.</div>
         </div>
       </div>
     </div>
@@ -1699,7 +1701,7 @@ fpRender(0);fpUpdProg();
 
 <script>
 const toggleMenu = () => document.getElementById('mobileMenu').classList.toggle('open');
-const closeMenu = () => document.getElementById('mobileMenu').classList.remove('open');
+const closeMenu = () => window.fpCloseMenus();
 const toggleFaq = (btn) => {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
