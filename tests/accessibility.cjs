@@ -94,6 +94,11 @@ test('menus and FAQ panels expose state, support keyboard controls and reflow in
         for (const width of [320, 375, 768, 1280]) {
           await page.setViewportSize({ width, height: 900 });
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${lang}${file} at ${width}`);
+          if (width <= 900) {
+            for (const grid of await page.locator('.two-col').all()) {
+              assert.equal(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length), 1, `${lang}${file} columns at ${width}`);
+            }
+          }
         }
       }
     }
