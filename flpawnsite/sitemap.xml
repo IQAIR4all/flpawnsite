@@ -192,4 +192,9 @@
   <url><loc>https://flpawn.com/ht/vehicle-pawn-loans.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://flpawn.com/ht/watches.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- translated-pages:end -->
+  <url>
+    <loc>https://flpawn.com/blog-black-friday-pawn.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
