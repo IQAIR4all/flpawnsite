@@ -115,13 +115,6 @@ for (const file of pages) {
     for (const el of d.querySelectorAll('[style]')) {
       if (el.style.display === 'grid' && el.style.gridTemplateColumns) el.classList.add('localized-grid');
     }
-    const promotion = d.querySelector('#homepage-promo');
-    if (promotion) {
-      const caption = d.createElement('p');
-      caption.className = 'promo-language-note';
-      caption.textContent = translate('This promotional image is in English. Confirm current offers with Florida Pawn.', lang);
-      promotion.appendChild(caption);
-    }
     const note = d.createElement('aside');
     note.className = 'translation-notice';
     note.innerHTML = `<strong>${escape(translate('Translation notice', lang))}:</strong> ${escape(translate('Translations may contain errors. Confirm current information directly with Florida Pawn.', lang))} <a href="/${lang}/terms-and-conditions.html">${escape(translate('Read the translation notice', lang))}</a>`;
