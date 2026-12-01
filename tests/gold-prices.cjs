@@ -30,7 +30,7 @@ test('Gold prices article is reachable, fits small screens, and keeps its compar
         await page.setViewportSize({ width, height: 844 });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${colorScheme} ${width}px overflow`);
         for (const link of await page.locator('.site-header a').all()) assert.ok(await link.isVisible());
-        const comparison = page.getByRole('region', { name: 'Gold purity and illustrative melt values' });
+        const comparison = page.getByRole('region', { name: 'Gold purity and illustrative loan amounts' });
         await comparison.scrollIntoViewIfNeeded();
         assert.equal(await comparison.locator('tbody tr').count(), 6);
         if (width < 580) {
@@ -75,4 +75,23 @@ test('gold post is discoverable with valid links, consent controls and current c
   }
   for (const oldNumber of ['+19549222015', '+19549742055']) assert.ok(!html.includes(oldNumber));
   assert.equal(html.split('Mon–Fri 10AM–6PM · Sat 10AM–5PM · Sun closed').length - 1, 2);
+});
+
+test('the revised pricing table clearly describes illustrative loans, not purchase offers', () => {
+  const { JSDOM } = require('jsdom');
+  const html = fs.readFileSync(path.join(root, 'blog-gold-prices-2026.html'), 'utf8');
+  const d = new JSDOM(html).window.document;
+  assert.match(d.querySelector('meta[name="description"]').content, /\$3,681/);
+  assert.equal(d.querySelector('.gold-hero__price__num').textContent, '~$3,681');
+  assert.equal(d.querySelector('.karat-table th.value').textContent, 'Illustrative loan per gram (70% of melt value)');
+  assert.deepEqual([...d.querySelectorAll('.karat-table td.value')].slice(0, 5).map(el => el.textContent), ['~$82.84', '~$75.94', '~$62.13', '~$48.32', '~$34.52']);
+  const intro = d.querySelector('.table-scroll').previousElementSibling.textContent;
+  assert.match(intro, /illustrative loan amount per gram/);
+  assert.doesNotMatch(intro, /typical|you keep the gold/);
+  const clarification = d.querySelector('.table-scroll').nextElementSibling.textContent;
+  assert.match(clarification, /not offers to buy your gold/);
+  assert.match(clarification, /Actual loan amounts depend on appraisal/);
+  assert.match(clarification, /interest and fees within the agreed term/);
+  assert.match(clarification, /Selling your gold outright is a separate option/);
+  assert.doesNotMatch(html, /\$3,700/);
 });
