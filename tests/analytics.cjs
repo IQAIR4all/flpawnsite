@@ -194,3 +194,97 @@ test('real phone links queue one conversion in all languages at mobile and deskt
     }
   } finally { await browser.close(); }
 });
+
+test('directions events carry only the store label and ignore address/review links', () => {
+  const dom = new JSDOM(`<a href="https://maps.google.com/?cid=10855937787498129831" data-directions-location="Hollywood"><span>Directions</span></a>
+    <a href="https://maps.google.com/?cid=13586308575134098794" data-directions-location="Margate">Directions</a>
+    <a href="https://maps.google.com/?cid=10855937787498129831">1944 Hollywood Blvd</a>
+    <a href="https://maps.google.com/?cid=10855937787498129831">Google reviews</a>
+    <a href="/" data-directions-location="Unknown">Other</a>`, { runScripts: 'outside-only' });
+  try {
+    const w = dom.window, events = [];
+    w.va = (...args) => events.push(JSON.parse(JSON.stringify(args)));
+    w.eval(trackingSource);
+    for (const link of w.document.querySelectorAll('a')) {
+      const target = link.querySelector('span') || link;
+      assert.equal(target.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })), true);
+    }
+    assert.deepEqual(events, [
+      ['event', { name: 'Directions Click', data: { location: 'Hollywood' } }],
+      ['event', { name: 'Directions Click', data: { location: 'Margate' } }]
+    ]);
+    const link = w.document.querySelector('a');
+    link.addEventListener('click', event => event.preventDefault(), { once: true });
+    link.click();
+    assert.equal(events.length, 2);
+    const errors = [];
+    w.addEventListener('error', e => errors.push(e.error));
+    for (const tracker of [undefined, () => { throw new Error('Blocked'); }]) {
+      w.va = tracker;
+      assert.equal(link.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true })), true);
+    }
+    assert.equal(errors.length, 0);
+  } finally { dom.window.close(); }
+});
+
+test('published directions links have the correct store and preserve external navigation in every language', () => {
+  const stores = { '10855937787498129831': 'Hollywood', '13586308575134098794': 'Margate' };
+  for (const language of ['', 'es', 'ht']) {
+    const directory = path.join(root, language);
+    for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.html'))) {
+      const dom = new JSDOM(fs.readFileSync(path.join(directory, file), 'utf8'));
+      try {
+        const d = dom.window.document;
+        const expected = language ? new JSDOM(fs.readFileSync(path.join(root, file), 'utf8')).window.document.querySelectorAll('[data-directions-location]').length : null;
+        if (expected !== null) assert.equal(d.querySelectorAll('[data-directions-location]').length, expected, `${language}/${file}`);
+        for (const link of d.querySelectorAll('[data-directions-location]')) {
+          const url = new URL(link.href);
+          assert.equal(url.hostname, 'maps.google.com');
+          assert.equal(link.getAttribute('data-directions-location'), stores[url.searchParams.get('cid')]);
+          assert.equal(link.target, '_blank');
+          assert.ok(link.relList.contains('noopener'));
+        }
+        if (!language) for (const link of d.querySelectorAll('a[href*="maps.google.com"]')) {
+          assert.equal(link.hasAttribute('data-directions-location'), /directions/i.test(link.textContent), file);
+        }
+      } finally { dom.window.close(); }
+    }
+  }
+});
+
+test('real directions links queue store-specific conversions without blocking their new tab', async () => {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch({ headless: true, channel: 'chromium' });
+  try {
+    const context = await browser.newContext();
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.hostname !== 'directions.test' || url.pathname.startsWith('/_vercel/')) return route.abort();
+      const file = path.join(root, url.pathname);
+      if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.abort();
+      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+      return route.fulfill({ body: fs.readFileSync(file), contentType: types[path.extname(file)] || 'application/octet-stream' });
+    });
+    await context.addInitScript(() => localStorage.setItem('fp_cookie_consent_v1', 'rejected'));
+    for (const language of ['', 'es/', 'ht/']) for (const width of [375, 1280]) {
+      const page = await context.newPage();
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`http://directions.test/${language}services.html`);
+      for (const location of ['Hollywood', 'Margate']) {
+        const link = page.locator(`[data-directions-location="${location}"]`).last();
+        const href = await link.getAttribute('href');
+        const popupPromise = page.waitForEvent('popup');
+        await link.click();
+        const popup = await popupPromise;
+        await popup.close();
+        assert.equal(await link.getAttribute('href'), href);
+        assert.ok(page.url().endsWith('services.html'));
+      }
+      assert.deepEqual(await page.evaluate(() => (window.vaq || []).map(args => [...args]).filter(args => args[0] === 'event')), [
+        ['event', { name: 'Directions Click', data: { location: 'Hollywood' } }],
+        ['event', { name: 'Directions Click', data: { location: 'Margate' } }]
+      ]);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});
