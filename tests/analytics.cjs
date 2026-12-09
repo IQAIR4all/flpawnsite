@@ -288,3 +288,101 @@ test('real directions links queue store-specific conversions without blocking th
     }
   } finally { await browser.close(); }
 });
+
+test('CTA events use static labels and pathname only, without double-counting other events', () => {
+  const dom = new JSDOM(`<a href="#locations" data-cta-label="Find a Location"><span>Translated label</span></a>
+    <a href="tel:+19543537296" data-cta-label="Call">Call</a>
+    <a href="https://maps.google.com/" data-cta-label="Directions" data-directions-location="Hollywood">Directions</a>
+    <nav><a href="/services.html">Services</a></nav><button>Menu</button>
+    <button type="submit" data-cta-label="Submit">Submit</button><a href="/" data-cta-label="">Empty</a>`,
+    { runScripts: 'outside-only', url: 'https://example.test/es/index.html?email=private@example.test#secret' });
+  try {
+    const w = dom.window, events = [];
+    w.va = (...args) => events.push(JSON.parse(JSON.stringify(args)));
+    w.eval(trackingSource);
+    const cta = w.document.querySelector('a');
+    cta.addEventListener('click', event => event.preventDefault()); // Existing smooth scrolling.
+    cta.querySelector('span').click();
+    for (const element of w.document.querySelectorAll('a:not(:first-child),button')) element.click();
+    assert.deepEqual(events, [
+      ['event', { name: 'CTA Click', data: { label: 'Find a Location', page: '/es/index.html' } }],
+      ['event', { name: 'Phone Click' }],
+      ['event', { name: 'Directions Click', data: { location: 'Hollywood' } }]
+    ]);
+    const errors = [];
+    w.addEventListener('error', event => errors.push(event.error));
+    for (const tracker of [undefined, () => { throw new Error('Blocked'); }]) {
+      w.va = tracker;
+      cta.click();
+    }
+    assert.equal(errors.length, 0);
+  } finally { dom.window.close(); }
+});
+
+test('all styled action buttons and service cards have stable CTA labels in every language', () => {
+  let marked = 0;
+  for (const language of ['', 'es', 'ht']) {
+    for (const file of fs.readdirSync(path.join(root, language)).filter(file => file.endsWith('.html'))) {
+      const dom = new JSDOM(fs.readFileSync(path.join(root, language, file), 'utf8'));
+      const english = language ? new JSDOM(fs.readFileSync(path.join(root, file), 'utf8')) : dom;
+      try {
+        const d = dom.window.document;
+        const labels = doc => [...doc.querySelectorAll('[data-cta-label]')].map(a => a.getAttribute('data-cta-label'));
+        assert.deepEqual(labels(d), labels(english.window.document), `${language}/${file}`);
+        for (const a of d.querySelectorAll('a.btn,a.btn-gold,a.btn-outline,a.cat-tile,a.card')) {
+          const excluded = a.closest('nav,footer,.nav__mobile,.util-bar,.breadcrumb,.language-switcher') || /^tel:/i.test(a.getAttribute('href')) || a.hasAttribute('data-directions-location');
+          assert.equal(a.hasAttribute('data-cta-label'), !excluded, `${language}/${file}: ${a.textContent.trim()}`);
+        }
+        for (const a of d.querySelectorAll('[data-cta-label]')) {
+          marked++;
+          assert.equal(a.tagName, 'A');
+          assert.ok(a.getAttribute('data-cta-label').length <= 255);
+          assert.ok(!a.closest('form,nav,footer,.nav__mobile,.util-bar,.language-switcher'));
+          if (!language) assert.equal(a.getAttribute('data-cta-label'), (a.querySelector('h3,.cat-tile__name') || a).textContent.replace(/\s+/g, ' ').trim());
+        }
+      } finally { dom.window.close(); if (english !== dom) english.window.close(); }
+    }
+  }
+  assert.ok(marked > 100);
+});
+
+test('real CTA clicks preserve smooth scroll and page navigation in all languages', async () => {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch({ headless: true, channel: 'chromium' });
+  try {
+    const context = await browser.newContext();
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.hostname !== 'cta.test' || url.pathname.startsWith('/_vercel/')) return route.abort();
+      const file = path.join(root, url.pathname);
+      if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.abort();
+      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+      return route.fulfill({ body: fs.readFileSync(file), contentType: types[path.extname(file)] || 'application/octet-stream' });
+    });
+    await context.addInitScript(() => {
+      localStorage.setItem('fp_cookie_consent_v1', 'rejected');
+      window.va = (...args) => {
+        const events = JSON.parse(sessionStorage.getItem('test-events') || '[]');
+        events.push(args);
+        sessionStorage.setItem('test-events', JSON.stringify(events));
+      };
+    });
+    for (const language of ['', 'es/', 'ht/']) for (const width of [375, 1280]) {
+      const page = await context.newPage();
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`http://cta.test/${language}index.html?private=omit#top`);
+      await page.locator('.hero [data-cta-label="Find Your Location"]').click();
+      await page.waitForFunction(() => scrollY > 300);
+      assert.deepEqual(await page.evaluate(() => JSON.parse(sessionStorage.getItem('test-events'))), [
+        ['event', { name: 'CTA Click', data: { label: 'Find Your Location', page: `/${language}index.html` } }]
+      ]);
+      await page.goto(`http://cta.test/${language}services.html`);
+      await page.locator('a[data-cta-label="How It Works"]').click();
+      await page.waitForURL(`**/${language}how-it-works.html`);
+      const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem('test-events')));
+      assert.equal(events.length, 2);
+      assert.deepEqual(events[1], ['event', { name: 'CTA Click', data: { label: 'How It Works', page: `/${language}services.html` } }]);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});
