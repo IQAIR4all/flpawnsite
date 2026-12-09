@@ -36,3 +36,161 @@ test('published analytics disclosures describe the cookieless provider', () => {
   assert.match(policy, /does not use cookies/);
   assert.doesNotMatch(policy, /Google Analytics|retained by Google/);
 });
+
+const trackingSource = fs.readFileSync(path.join(root, 'event-tracking.js'), 'utf8');
+const loanSource = fs.readFileSync(path.join(root, 'loan-request.js'), 'utf8');
+
+test('every published English, Spanish and Haitian Creole page loads the shared event handler once', () => {
+  for (const language of ['', 'es', 'ht']) {
+    const directory = path.join(root, language);
+    for (const file of fs.readdirSync(directory).filter(file => file.endsWith('.html'))) {
+      const dom = new JSDOM(fs.readFileSync(path.join(directory, file), 'utf8'));
+      try {
+        const script = dom.window.document.querySelectorAll('script[src="/event-tracking.js"]');
+        assert.equal(script.length, 1, `${language}/${file}`);
+        assert.equal(script[0].defer, true);
+        // Register clicks before the external insights script, even when it loads slowly.
+        assert.ok(script[0].compareDocumentPosition(dom.window.document.querySelector('script[src="/_vercel/insights/script.js"]')) & 4);
+      } finally { dom.window.close(); }
+    }
+  }
+});
+
+test('phone links queue exactly one event without contact details, including nested and dynamic links', () => {
+  const dom = new JSDOM('<a href="tel:+19543537296"><span>Call</span></a><a href="/services.html">Services</a>', { runScripts: 'outside-only' });
+  try {
+    const w = dom.window;
+    w.va = function () { (w.vaq = w.vaq || []).push([...arguments]); };
+    w.eval(trackingSource);
+    const click = selector => w.document.querySelector(selector).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    assert.equal(click('span'), true); // No preventDefault: the phone link still works.
+    click('a[href="/services.html"]');
+    w.document.body.insertAdjacentHTML('beforeend', '<a href="TEL:+17549995626">Margate</a>');
+    click('a[href^="TEL:"]');
+    assert.deepEqual(JSON.parse(JSON.stringify(w.vaq)), [
+      ['event', { name: 'Phone Click' }], ['event', { name: 'Phone Click' }]
+    ]);
+  } finally { dom.window.close(); }
+});
+
+test('cancelled clicks are ignored and unavailable or broken analytics never blocks calling', () => {
+  const dom = new JSDOM('<a href="tel:+19543537296">Call</a>', { runScripts: 'outside-only' });
+  try {
+    const w = dom.window;
+    const errors = [];
+    w.addEventListener('error', e => errors.push(e.error));
+    w.eval(trackingSource);
+    const link = w.document.querySelector('a');
+    const click = () => link.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    assert.equal(click(), true);
+    w.va = () => { throw new Error('Tracker blocked'); };
+    assert.equal(click(), true);
+    w.va = () => assert.fail('Cancelled link must not be tracked');
+    link.addEventListener('click', event => event.preventDefault(), { once: true });
+    assert.equal(click(), false);
+    assert.equal(errors.length, 0);
+  } finally { dom.window.close(); }
+});
+
+function loanFixture() {
+  // The existing handler is not currently referenced by published pages. Exercise its
+  // expected form contract without adding a new customer-facing form in this change.
+  const dom = new JSDOM(`<form id="loan-request-form">
+    <input name="name" value="Test Visitor"><input name="email" value="visitor@example.test">
+    <input name="phone" value="5550100"><textarea name="item">Private item details</textarea>
+    <input name="amount" value="100"><input name="website" value="">
+    <input id="loan-photos" type="file"><button type="submit">Send</button>
+  </form><p id="loan-status"></p>`, { runScripts: 'outside-only', url: 'https://example.test/' });
+  const w = dom.window;
+  const events = [];
+  w.va = (...args) => events.push(JSON.parse(JSON.stringify(args)));
+  w.eval(loanSource);
+  return {
+    w, events,
+    form: w.document.querySelector('form'),
+    status: w.document.getElementById('loan-status'),
+    submit() { this.form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); },
+    close() { w.close(); }
+  };
+}
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+test('form conversion fires once after confirmed success, without any submitted fields', async () => {
+  const fixture = loanFixture();
+  try {
+    let finish;
+    fixture.w.fetch = () => new Promise(resolve => { finish = resolve; });
+    fixture.submit();
+    await flush();
+    assert.equal(fixture.events.length, 0);
+    assert.equal(fixture.form.querySelector('button').disabled, true);
+    finish({ ok: true });
+    await flush();
+    assert.deepEqual(fixture.events, [['event', { name: 'Form Submitted', data: { form: 'loan-request' } }]]);
+    assert.match(fixture.status.textContent, /Your request was sent/);
+    assert.equal(fixture.form.querySelector('button').disabled, false);
+  } finally { fixture.close(); }
+});
+
+for (const failure of ['http-error', 'network-error', 'invalid-photo', 'honeypot']) {
+  test(`no form conversion for ${failure}`, async () => {
+    const fixture = loanFixture();
+    try {
+      fixture.w.fetch = async () => {
+        if (failure === 'network-error') throw new Error('Network unavailable');
+        return { ok: failure === 'honeypot' };
+      };
+      if (failure === 'honeypot') fixture.form.elements.website.value = 'spam';
+      if (failure === 'invalid-photo') Object.defineProperty(fixture.w.document.getElementById('loan-photos'), 'files', { value: [{ type: 'text/plain', size: 1 }] });
+      fixture.submit();
+      await flush();
+      assert.equal(fixture.events.length, 0);
+      if (failure !== 'honeypot') assert.doesNotMatch(fixture.status.textContent, /Your request was sent/);
+    } finally { fixture.close(); }
+  });
+}
+
+for (const tracker of ['missing', 'throwing']) {
+  test(`${tracker} analytics does not break successful form submission`, async () => {
+    const fixture = loanFixture();
+    try {
+      fixture.w.fetch = async () => ({ ok: true });
+      fixture.w.va = tracker === 'missing' ? undefined : () => { throw new Error('Tracker blocked'); };
+      fixture.submit();
+      await flush();
+      assert.match(fixture.status.textContent, /Your request was sent/);
+      assert.equal(fixture.form.querySelector('button').disabled, false);
+    } finally { fixture.close(); }
+  });
+}
+
+test('real phone links queue one conversion in all languages at mobile and desktop widths', async () => {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch({ headless: true, channel: 'chromium' });
+  try {
+    const context = await browser.newContext();
+    await context.route('**/*', route => {
+      const url = new URL(route.request().url());
+      // Block the actual tracker: assert the bootstrap queue without sending live events.
+      if (url.hostname !== 'tracking.test' || url.pathname.startsWith('/_vercel/')) return route.abort();
+      const file = path.join(root, url.pathname);
+      if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.abort();
+      const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+      return route.fulfill({ body: fs.readFileSync(file), contentType: types[path.extname(file)] || 'application/octet-stream' });
+    });
+    await context.addInitScript(() => localStorage.setItem('fp_cookie_consent_v1', 'rejected'));
+    for (const language of ['', 'es/', 'ht/']) for (const width of [375, 1280]) {
+      const page = await context.newPage();
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`http://tracking.test/${language}services.html`);
+      const phone = page.locator('footer a[href^="tel:"]').last();
+      const href = await phone.getAttribute('href');
+      await phone.click();
+      const events = await page.evaluate(() => (window.vaq || []).map(args => [...args]).filter(args => args[0] === 'event'));
+      assert.deepEqual(events, [['event', { name: 'Phone Click' }]], `${language} at ${width}px`);
+      assert.equal(await phone.getAttribute('href'), href);
+      assert.ok(page.url().endsWith('services.html'));
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});

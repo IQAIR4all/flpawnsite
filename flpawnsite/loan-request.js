@@ -25,6 +25,14 @@ form.addEventListener('submit', async (event) => {
     if (!response.ok) throw new Error('Submission failed');
     status.textContent = 'Your request was sent. We’ll contact you about your item.';
     form.reset();
+    // Count confirmed requests only; never send form fields or photo data to Analytics.
+    if (!data.website) {
+      try {
+        if (typeof window.va === 'function') {
+          window.va('event', { name: 'Form Submitted', data: { form: 'loan-request' } });
+        }
+      } catch (error) { /* Analytics must not turn a successful request into an error. */ }
+    }
   } catch {
     status.textContent = 'We couldn’t confirm your request was sent. Please call us, or try again later.';
   } finally { button.disabled = false; }
