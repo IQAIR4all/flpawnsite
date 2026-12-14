@@ -53,7 +53,7 @@ test('Black Friday update includes the supplied shopping sections and navigation
   }
 });
 
-for (const name of ['blog-electronics-pawn-value.html', 'blog-watches-holiday-gift.html', 'blog-layaway-holiday.html', 'blog-broken-jewelry.html', 'blog-mca-vs-pawn.html']) {
+for (const name of ['blog-electronics-pawn-value.html', 'blog-watches-holiday-gift.html', 'blog-layaway-holiday.html', 'blog-broken-jewelry.html', 'blog-mca-vs-pawn.html', 'blog-pawn-vs-payday-loan.html']) {
   test(`${name} is listed once, included in the sitemap, and has valid local links and shared assets`, () => {
     const article = fs.readFileSync(path.join(root, name), 'utf8');
     const blog = fs.readFileSync(path.join(root, 'blog.html'), 'utf8');
