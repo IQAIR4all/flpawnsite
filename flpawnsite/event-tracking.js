@@ -1,6 +1,57 @@
 (function () {
   'use strict';
 
+  // Shared by current and future blog-<slug> pages; never use URL queries or visitor text.
+  var blogMatch = window.location.pathname.match(/^\/(?:es\/|ht\/)?blog-([a-z0-9-]+?)(?:\.html)?\/?$/i);
+  var blog = blogMatch ? blogMatch[1].slice(0, 255) : null;
+
+  function blogEvent(name, data) {
+    try {
+      if (typeof window.va === 'function') window.va('event', { name: name, data: data });
+    } catch (error) { /* Analytics must never interrupt reading or navigation. */ }
+  }
+
+  if (blog) {
+    blogEvent('Blog Post View', { blog: blog });
+    var article = document.querySelector('main article');
+    if (article) {
+      var milestones = [25, 50, 75, 100];
+      var reached = 0;
+      var scheduled = false;
+      // Measures how far through the article the reader's viewport has reached,
+      // not the whole page (navigation and footer are excluded). Once per page load.
+      document.addEventListener('scroll', function () {
+        if (scheduled || reached === milestones.length) return;
+        scheduled = true;
+        window.requestAnimationFrame(function () {
+          scheduled = false;
+          if (document.visibilityState === 'hidden') return;
+          var rect = article.getBoundingClientRect();
+          if (rect.height <= 0) return;
+          var progress = (window.innerHeight - rect.top) / rect.height * 100;
+          while (reached < milestones.length && progress >= milestones[reached]) {
+            blogEvent('Blog Read Progress', { blog: blog, percent: milestones[reached++] });
+          }
+        });
+      }, { passive: true });
+    }
+
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      var link = event.target.closest('main a[href]');
+      if (!link || link.hasAttribute('data-cta-label') ||
+          link.hasAttribute('data-directions-location')) return;
+      try {
+        var url = new URL(link.getAttribute('href'), window.location.href);
+        if (!/^https?:$/.test(url.protocol)) return;
+        // Same-page anchors are not article referrals; external links send only a hostname.
+        if (url.origin === window.location.origin && url.pathname === window.location.pathname) return;
+        var destination = url.origin === window.location.origin ? url.pathname : url.hostname;
+        blogEvent('Blog Link Click', { blog: blog, destination: destination.slice(0, 255) });
+      } catch (error) { /* Ignore invalid links without changing their behavior. */ }
+    });
+  }
+
   // Capture explicit CTAs before the site's smooth-scroll handlers prevent default.
   // Labels are static markup, not visitor-entered text; omit query strings and hashes.
   document.addEventListener('click', function (event) {
@@ -31,6 +82,10 @@
       var location = link.getAttribute('data-directions-location');
       if (location !== 'Hollywood' && location !== 'Margate') return;
       payload = { name: 'Directions Click', data: { location: location } };
+    }
+    if (blog) {
+      payload.data = payload.data || {};
+      payload.data.blog = blog;
     }
     try {
       if (typeof window.va === 'function') window.va('event', payload);
