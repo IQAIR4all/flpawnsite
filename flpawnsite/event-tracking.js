@@ -2,13 +2,29 @@
   'use strict';
 
   // Shared by current and future blog-<slug> pages; never use URL queries or visitor text.
-  var blogMatch = window.location.pathname.match(/^\/(?:es\/|ht\/)?blog-([a-z0-9-]+?)(?:\.html)?\/?$/i);
+  var blogPath = /^\/(?:es\/|ht\/)?blog-([a-z0-9-]+?)(?:\.html)?\/?$/i;
+  var blogMatch = window.location.pathname.match(blogPath);
   var blog = blogMatch ? blogMatch[1].slice(0, 255) : null;
 
   function blogEvent(name, data) {
     try {
       if (typeof window.va === 'function') window.va('event', { name: name, data: data });
     } catch (error) { /* Analytics must never interrupt reading or navigation. */ }
+  }
+
+  // Delegate from the listing so new article cards need no individual event tags.
+  if (/^\/(?:es\/|ht\/)?blog(?:\.html)?\/?$/i.test(window.location.pathname)) {
+    document.addEventListener('click', function (event) {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      var link = event.target.closest('main a[href]');
+      if (!link) return;
+      try {
+        var url = new URL(link.getAttribute('href'), window.location.href);
+        var post = url.pathname.match(blogPath);
+        if (url.origin !== window.location.origin || !post) return;
+        blogEvent('Blog Post Click', { blog: post[1].slice(0, 255) });
+      } catch (error) { /* Analytics must never interrupt opening an article. */ }
+    });
   }
 
   if (blog) {

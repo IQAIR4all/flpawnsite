@@ -139,3 +139,90 @@ test('real desktop and mobile article visits, scrolls and calls queue the expect
     }
   } finally { await browser.close(); }
 });
+
+for (const page of ['/blog.html', '/blog', '/es/blog.html', '/ht/blog.html']) {
+  test(`${page} tracks every current article card, including nested titles`, () => {
+    const f = fixture(page, fs.readFileSync(path.join(root, 'blog.html'), 'utf8'));
+    try {
+      const links = [...f.w.document.querySelectorAll('.blog-grid a[href]')];
+      const posts = fs.readdirSync(root).filter(file => /^blog-.+\.html$/.test(file));
+      assert.equal(links.length, posts.length);
+      for (const link of links) {
+        const click = new f.w.MouseEvent('click', { bubbles: true, cancelable: true });
+        assert.equal(link.querySelector('h3').dispatchEvent(click), true);
+      }
+      assert.deepEqual(f.events, links.map(link => ['event', {
+        name: 'Blog Post Click', data: { blog: link.getAttribute('href').slice(5, -5) }
+      }]));
+    } finally { f.close(); }
+  });
+}
+
+test('new cards are tracked automatically without queries, fragments, or unrelated links', () => {
+  const f = fixture('/blog.html?private=omit#secret', '<nav><a href="/blog-nav-post.html">Nav</a></nav><main></main>');
+  try {
+    f.w.document.querySelector('main').innerHTML = `<a href="/blog-brand-new.html?private=omit#secret"><span>New article</span></a>
+      <a href="/es/blog-future-spanish">Spanish</a><a href="/ht/blog-future-creole.html">Creole</a>
+      <a href="https://external.test/blog-other.html">External</a><a href="/services.html">Services</a>
+      <a href="tel:5550100">Call</a><a href="#top">Top</a><a href="mailto:test@example.test">Email</a>`;
+    for (const link of f.w.document.querySelectorAll('a')) {
+      assert.equal((link.querySelector('span') || link).dispatchEvent(new f.w.MouseEvent('click', { bubbles: true, cancelable: true })), true);
+    }
+    assert.deepEqual(f.events, [
+      ...['brand-new', 'future-spanish', 'future-creole'].map(blog => ['event', { name: 'Blog Post Click', data: { blog } }]),
+      ['event', { name: 'Phone Click' }]
+    ]);
+    const link = f.w.document.querySelector('main a');
+    link.addEventListener('click', event => event.preventDefault());
+    link.click();
+    assert.equal(f.events.length, 4);
+  } finally { f.close(); }
+});
+
+for (const va of [undefined, () => { throw new Error('Blocked'); }]) {
+  test(`listing navigation survives ${va ? 'throwing' : 'missing'} analytics`, () => {
+    const f = fixture('/blog.html', '<main><a href="/blog-future.html">Future</a></main>');
+    try {
+      const errors = [];
+      f.w.addEventListener('error', event => errors.push(event.error));
+      f.w.va = va;
+      assert.equal(f.w.document.querySelector('a').dispatchEvent(new f.w.MouseEvent('click', { bubbles: true, cancelable: true })), true);
+      assert.deepEqual(errors, []);
+    } finally { f.close(); }
+  });
+}
+
+test('real blog card clicks record the selected post before navigating at mobile and desktop widths', async () => {
+  const { chromium } = require('playwright');
+  const browser = await chromium.launch({ headless: true, channel: 'chromium' });
+  try {
+    for (const width of [375, 1280]) {
+      const page = await browser.newPage({ viewport: { width, height: 844 } });
+      await page.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.hostname !== 'blog.test' || url.pathname.startsWith('/_vercel/')) return route.abort();
+        const file = path.join(root, url.pathname);
+        if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return route.abort();
+        const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' }[path.extname(file)];
+        return route.fulfill({ body: fs.readFileSync(file), contentType: type || 'application/octet-stream' });
+      });
+      await page.addInitScript(() => {
+        localStorage.setItem('fp_cookie_consent_v1', 'rejected');
+        window.va = (...args) => {
+          const events = JSON.parse(sessionStorage.getItem('test-blog-events') || '[]');
+          events.push(args);
+          sessionStorage.setItem('test-blog-events', JSON.stringify(events));
+        };
+      });
+      await page.goto('http://blog.test/blog.html');
+      await page.locator('.blog-grid a').first().locator('h3').click();
+      await page.waitForURL('**/blog-pawn-vs-payday-loan.html');
+      const events = await page.evaluate(() => JSON.parse(sessionStorage.getItem('test-blog-events')));
+      assert.deepEqual(events, [
+        ['event', { name: 'Blog Post Click', data: { blog: 'pawn-vs-payday-loan' } }],
+        ['event', { name: 'Blog Post View', data: { blog: 'pawn-vs-payday-loan' } }]
+      ]);
+      await page.close();
+    }
+  } finally { await browser.close(); }
+});
